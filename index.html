@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f6">
+  <title>Shortly | Link shortener</title>
+  <link rel="stylesheet" href="classic.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="/" aria-label="Shortly home">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M11.5 17.5 9.25 19.75a4.6 4.6 0 0 1-6.5-6.5l4-4a4.6 4.6 0 0 1 6.5 0M16.5 10.5l2.25-2.25a4.6 4.6 0 0 1 6.5 6.5l-4 4a4.6 4.6 0 0 1-6.5 0m-5.25-.25 9-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>shortly</span>
+        </a>
+        <nav class="top-navigation" aria-label="Main navigation">
+          <a href="#links" aria-current="page">My links</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="main-shell">
+      <main class="workspace" id="dashboard">
+        <section class="shorten-section" aria-labelledby="shorten-title">
+          <h1 id="shorten-title">Shorten a link</h1>
+          <p class="shorten-copy">Paste a long URL below.</p>
+          <form class="shorten-form" id="shorten-form">
+            <label for="destination-url">Long URL</label>
+            <div class="form-row">
+              <input id="destination-url" name="destination-url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/your/long/link" required>
+              <button class="shorten-button" type="submit">Shorten</button>
+            </div>
+            <p class="form-note">Links are saved to this browser workspace.</p>
+          </form>
+          <div class="result-panel" id="short-result" hidden>
+            <div class="result-copy"><span>Short link</span><a id="generated-link" href="#"></a></div>
+            <button class="copy-button" id="copy-generated" type="button" aria-label="Copy short link" title="Copy short link">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M13 7V5.8A1.8 1.8 0 0 0 11.2 4H5.8A1.8 1.8 0 0 0 4 5.8v5.4A1.8 1.8 0 0 0 5.8 13H7" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+        <div class="links-column">
+        <section class="links-section" id="links" aria-labelledby="links-title">
+          <div class="links-heading">
+            <h2 id="links-title">My links <span class="link-count" id="link-count">0</span></h2>
+            <label class="search-field" id="link-tools" hidden>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.6"/><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="link-search" type="search" placeholder="Search links" aria-label="Search links">
+            </label>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <strong>No links yet</strong>
+            <span>Your shortened links will appear here.</span>
+          </div>
+          <div class="no-matches" id="no-matching-links" hidden>No links match your search.</div>
+
+          <div class="table-wrap" id="links-table-wrap" hidden>
+            <table class="links-table">
+              <thead>
+                <tr><th scope="col">Original link</th><th scope="col">Short link</th><th scope="col">Clicks</th><th scope="col">Created</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+              </thead>
+              <tbody id="link-rows"></tbody>
+            </table>
+          </div>
+          <div class="load-more-wrap" id="load-more-wrap" hidden>
+            <button class="load-more-button" id="load-more-button" type="button">Load more</button>
+          </div>
+        </section>
+
+        <section class="worker-section" aria-labelledby="worker-title">
+          <div class="worker-heading">
+            <div class="worker-title-group">
+              <h2 id="worker-title">Workers</h2>
+              <p><span class="worker-auto-label">Auto</span> <strong id="active-worker-count">0</strong> active / <span id="total-worker-count">0</span> total</p>
+            </div>
+            <div class="worker-pool-controls" aria-label="Worker pool size">
+              <button class="worker-pool-button" id="remove-worker" type="button" title="Remove a worker" aria-label="Remove a worker">−</button>
+              <button class="worker-pool-button" id="add-worker" type="button" title="Add a worker" aria-label="Add a worker">+</button>
+            </div>
+          </div>
+          <div class="worker-table-wrap">
+            <table class="worker-table">
+              <thead><tr><th scope="col">Worker</th><th scope="col">Container</th><th scope="col">Status</th><th scope="col">Redirects</th><th scope="col">Control</th></tr></thead>
+              <tbody id="worker-rows"></tbody>
+            </table>
+            <p class="worker-empty" id="worker-empty">Waiting for active workers.</p>
+          </div>
+        </section>
+        </div>
+
+        <div class="monitoring-column">
+        <section class="analytics-section" id="analytics" aria-labelledby="analytics-title" hidden>
+          <div class="analytics-heading">
+            <h2 id="analytics-title">Click activity</h2>
+            <p><strong id="total-clicks">0</strong> <span id="click-label">clicks</span> across <strong id="total-links">0</strong> <span id="link-label">links</span></p>
+          </div>
+          <div class="chart-heading"><span>Last 60 seconds</span><strong id="recent-clicks">0 clicks</strong></div>
+          <div class="activity-chart-wrap">
+            <svg class="activity-chart" viewBox="0 0 640 190" role="img" aria-labelledby="chart-description">
+              <title id="chart-description">Short link clicks over the last 60 seconds, refreshed every 1.5 seconds</title>
+              <path class="chart-gridline" d="M38 24H630M38 67H630M38 110H630M38 153H630"/>
+              <text class="chart-y-label" id="chart-max-label" x="2" y="28">0</text>
+              <text class="chart-y-label" x="15" y="157">0</text>
+              <path class="chart-area" id="click-chart-area" d=""/>
+              <path class="chart-line" id="click-chart-line" d=""/>
+              <circle class="chart-point" id="click-chart-point" cx="630" cy="153" r="4"/>
+            </svg>
+          </div>
+          <div class="chart-x-labels" aria-hidden="true"><span>60 seconds ago</span><span>30 seconds</span><span>Now</span></div>
+          <p class="analytics-empty" id="no-clicks">No clicks in the last minute.</p>
+        </section>
+
+        <section class="worker-load-section" aria-labelledby="worker-load-title">
+          <div class="worker-load-panel">
+            <div class="worker-load-heading"><strong id="worker-load-title">Worker load</strong><span>active redirects / processed</span></div>
+            <div class="worker-load-graph" id="worker-load-graph" role="list" aria-label="Request load by worker"></div>
+          </div>
+        </section>
+        </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
